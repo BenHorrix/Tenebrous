@@ -58,3 +58,4 @@ Desktop.ini
 !.env.example
 
 gitpushcommand.txt
+/.vsconfig
