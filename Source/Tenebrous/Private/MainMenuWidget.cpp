@@ -7,6 +7,7 @@
 #include "Components/VerticalBoxSlot.h"
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
+#include "Components/Border.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 
@@ -23,6 +24,9 @@ TSharedRef<SWidget> UMainMenuWidget::RebuildWidget()
 
         WidgetTree->RootWidget = Canvas;
 
+		UBorder* border = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("Border"));
+		border->SetBrushColor(FLinearColor(0.0f, 0.0f, 0.0f, 0.5f));
+
         // Create a vertical container for the menu.
         UVerticalBox* Menu =
             WidgetTree->ConstructWidget<UVerticalBox>(
@@ -30,9 +34,11 @@ TSharedRef<SWidget> UMainMenuWidget::RebuildWidget()
                 TEXT("Menu")
             );
 
+        border->SetContent(Menu);
+
         // Position the menu in the centre of the screen.
         UCanvasPanelSlot* MenuSlot =
-            Canvas->AddChildToCanvas(Menu);
+            Canvas->AddChildToCanvas(border);
 
         MenuSlot->SetAnchors(FAnchors(0.5f, 0.5f));
         MenuSlot->SetAlignment(FVector2D(0.5f, 0.5f));
@@ -40,18 +46,22 @@ TSharedRef<SWidget> UMainMenuWidget::RebuildWidget()
         MenuSlot->SetSize(FVector2D(300.0f, 160.0f));
 
         // Create the New Game button.
-        UButton* NewGameButton =
-            WidgetTree->ConstructWidget<UButton>(
-                UButton::StaticClass(),
-                TEXT("NewGameButton")
-            );
-
-        UTextBlock* NewGameText =
-            WidgetTree->ConstructWidget<UTextBlock>();
-
-        NewGameText->SetText(
-            FText::FromString(TEXT("New Game"))
+        UButton* NewGameButton = WidgetTree->ConstructWidget<UButton>(
+            UButton::StaticClass(),
+            TEXT("NewGameButton")
         );
+
+        UTextBlock* NewGameText = WidgetTree->ConstructWidget<UTextBlock>(
+            UTextBlock::StaticClass(),
+            TEXT("New Game")
+        );
+
+        auto buttonTextColour = FSlateColor(FLinearColor::Black);
+
+        NewGameText->SetText(FText::FromString(TEXT("New Game")));
+        NewGameText->SetColorAndOpacity(buttonTextColour);
+
+        NewGameButton->SetContent(NewGameText);
 
         NewGameButton->AddChild(NewGameText);
 
@@ -81,6 +91,8 @@ TSharedRef<SWidget> UMainMenuWidget::RebuildWidget()
         ExitText->SetText(
             FText::FromString(TEXT("Exit"))
         );
+
+        ExitText->SetColorAndOpacity(buttonTextColour);
 
         ExitButton->AddChild(ExitText);
 
