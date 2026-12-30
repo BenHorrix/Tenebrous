@@ -22,6 +22,9 @@ public:
 
 	virtual UClass* GetDefaultPawnClassForController_Implementation(AController* InController) override;
 
+	// Called after the player's pawn has been spawned and possessed. Holds the character still.
+	virtual void SetPlayerDefaults(APawn* PlayerPawn) override;
+
 protected:
 	virtual void BeginPlay() override;
 
