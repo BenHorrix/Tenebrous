@@ -116,7 +116,7 @@ void UMainMenuWidget::OnNewGameClicked()
 {
     UGameplayStatics::OpenLevel(
         this,
-        FName(TEXT("/Game/CreateCharacter"))
+        FName(TEXT("/Game/Maps/CreateCharacter"))
     );
 }
 

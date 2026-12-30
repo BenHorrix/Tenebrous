@@ -23,5 +23,4 @@ private:
 
     UFUNCTION()
     void OnExitClicked();
-	
 };

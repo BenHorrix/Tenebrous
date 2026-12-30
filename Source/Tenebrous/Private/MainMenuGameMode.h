@@ -21,6 +21,9 @@ public:
 protected:
 	virtual void BeginPlay() override;
 
+protected:
+
+
 private:
 	UPROPERTY()
 	TObjectPtr<UMainMenuWidget> MenuWidget;
