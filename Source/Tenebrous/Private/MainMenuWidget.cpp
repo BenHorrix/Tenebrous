@@ -48,18 +48,17 @@ TSharedRef<SWidget> UMainMenuWidget::RebuildWidget()
         // Create the New Game button.
         UButton* NewGameButton = WidgetTree->ConstructWidget<UButton>(
             UButton::StaticClass(),
-            TEXT("NewGameButton")
+            TEXT("New Game Button")
         );
 
         UTextBlock* NewGameText = WidgetTree->ConstructWidget<UTextBlock>(
             UTextBlock::StaticClass(),
-            TEXT("New Game")
+            TEXT("New Game Button Text")
         );
 
         auto buttonTextColour = FSlateColor(FLinearColor::Black);
-
-        NewGameText->SetText(FText::FromString(TEXT("New Game")));
         NewGameText->SetColorAndOpacity(buttonTextColour);
+		NewGameText->SetText(FText::FromString(TEXT("New Game")));
 
         NewGameButton->SetContent(NewGameText);
 
@@ -117,7 +116,7 @@ void UMainMenuWidget::OnNewGameClicked()
 {
     UGameplayStatics::OpenLevel(
         this,
-        FName(TEXT("/Game/GameWorld"))
+        FName(TEXT("/Game/CreateCharacter"))
     );
 }
 
