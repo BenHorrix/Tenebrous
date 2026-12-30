@@ -4,7 +4,10 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
+#include "Templates/SubclassOf.h"
 #include "CreateCharacterGameMode.generated.h"
+
+class ATenebrousCreature;
 
 /**
  * 
@@ -17,6 +20,12 @@ class TENEBROUS_API ACreateCharacterGameMode : public AGameModeBase
 public:
 	ACreateCharacterGameMode();
 
+	virtual UClass* GetDefaultPawnClassForController_Implementation(AController* InController) override;
+
 protected:
 	virtual void BeginPlay() override;
+
+	// The creature spawned as the default pawn. Takes priority over DefaultPawnClass when set.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Classes")
+	TSubclassOf<ATenebrousCreature> DefaultCreatureClass;
 };
